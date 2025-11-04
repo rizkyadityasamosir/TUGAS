@@ -1,23 +1,18 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useEffect, useState } from "react";
 
 function App() {
+  const [count, setCount] = useState(0);
+
+  // useEffect akan dijalankan setiap kali komponen dirender ulang
+  useEffect(() => {
+    console.log("Komponen dirender! Nilai count:", count);
+  });
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div style={{ textAlign: "center", marginTop: "50px", fontFamily: "Arial" }}>
+      <h2>Contoh useEffect Sederhana</h2>
+      <p>Nilai Count: {count}</p>
+      <button onClick={() => setCount(count + 1)}>Tambah</button>
     </div>
   );
 }
